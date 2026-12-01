@@ -870,7 +870,6 @@
     "back_to_review": "Torna alla revisione",
     "all_caught_up": "Nessuna transazione da controllare",
     "all_caught_up_hint": "Cambia l’intervallo per controllare altre date.",
-    "load_failed": "Impossibile caricare le transazioni TODO.",
     "load_failed_hint": "La ricerca ha richiesto troppo tempo. Aggiungi dei filtri, ad esempio un intervallo di date, per restringerla.",
     "retry": "Riprova",
     "review_done": "Rivedi le {count} fatte",

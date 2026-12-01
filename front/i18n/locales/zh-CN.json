@@ -870,7 +870,6 @@
     "back_to_review": "返回审阅",
     "all_caught_up": "没有待审阅的交易",
     "all_caught_up_hint": "更改日期范围以检查其他日期。",
-    "load_failed": "无法加载 TODO 交易。",
     "load_failed_hint": "搜索耗时过长。请添加筛选条件（例如日期范围）以缩小范围。",
     "retry": "重试",
     "review_done": "查看已完成的 {count} 条",

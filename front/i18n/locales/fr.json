@@ -870,7 +870,6 @@
     "back_to_review": "Retour à la revue",
     "all_caught_up": "Aucune transaction à vérifier",
     "all_caught_up_hint": "Modifiez la période pour vérifier d’autres dates.",
-    "load_failed": "Impossible de charger les transactions TODO.",
     "load_failed_hint": "La recherche a pris trop de temps. Ajoutez des filtres, par exemple une plage de dates, pour la restreindre.",
     "retry": "Réessayer",
     "review_done": "Revoir les {count} faites",

@@ -870,7 +870,6 @@
     "back_to_review": "Wróć do przeglądu",
     "all_caught_up": "Brak transakcji do sprawdzenia",
     "all_caught_up_hint": "Zmień zakres dat, aby sprawdzić inne dni.",
-    "load_failed": "Nie udało się wczytać transakcji TODO.",
     "load_failed_hint": "Wyszukiwanie trwało zbyt długo. Dodaj filtry, np. zakres dat, aby je zawęzić.",
     "retry": "Spróbuj ponownie",
     "review_done": "Przejrzyj {count} zrobione",
