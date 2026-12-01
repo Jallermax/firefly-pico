@@ -86,10 +86,10 @@ class TransactionSearchTotalTest extends TestCase
 
         $response->assertOk();
         $totals = collect($response->json('data.totals'))->keyBy('currency_id');
-        $this->assertEquals(90.0, $totals['5']['amount']);
+        $this->assertEquals(-90.0, $totals['5']['amount']);
         $this->assertEquals('EUR', $totals['5']['currency_code']);
         $this->assertEquals(3, $totals['5']['count']);
-        $this->assertEquals(7.0, $totals['9']['amount']);
+        $this->assertEquals(-7.0, $totals['9']['amount']);
         $this->assertEquals('USD', $totals['9']['currency_code']);
         // The count comes from the fetched data, not from the (unreliable) pagination meta
         $this->assertEquals(2, $response->json('data.transactions_count'));
@@ -113,7 +113,7 @@ class TransactionSearchTotalTest extends TestCase
         $response = $this->getJson('api/search/transactions/total?query=test', $this->headers());
 
         $response->assertOk();
-        $this->assertEquals(109.0, $response->json('data.totals.0.amount'));
+        $this->assertEquals(-109.0, $response->json('data.totals.0.amount'));
         $this->assertEquals(109, $response->json('data.transactions_count'));
     }
 
