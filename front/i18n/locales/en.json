@@ -222,6 +222,8 @@
       "demo_start": "Try with sample data",
       "demo_exit": "Exit demo mode",
       "demo_info": "Explore the app with sample data kept only on this device, no server needed. Exiting deletes the sample data and resets the app.",
+      "disconnect": "Disconnect",
+      "disconnect_confirm": "This removes the access token and all data and settings stored on this device, then resets the app. Your Firefly III data is not affected.",
       "no_token": "No access token yet. Add one, or try demo mode, in Setup."
     },
     "ui_entry": "User interface",
@@ -229,7 +231,6 @@
       "theme": "Theme",
       "title": "UI settings",
       "show_animations": "Show animations",
-      "is_profile_float_visible": "Show profile floating button on dashboard",
       "reset_forms_after_creation": "Reset forms after creation",
       "undo_delete": "Delete at once with Undo (no confirmation)",
       "transaction_list": "Transaction list",
@@ -694,7 +695,10 @@
     "list_empty_subtitle": "Add some entries with the top-right button.",
     "list_no_results": "Nothing matches",
     "list_no_results_subtitle": "Your search and filters hide everything here.",
-    "clear_filters": "Clear filters"
+    "clear_filters": "Clear filters",
+    "page_not_found": "Page not found",
+    "page_not_found_subtitle": "There's nothing at {path}.",
+    "go_to_dashboard": "Go to dashboard"
   },
   "cancel": "Cancel",
   "close": "Close",
@@ -866,6 +870,9 @@
     "back_to_review": "Back to review",
     "all_caught_up": "No transactions to review",
     "all_caught_up_hint": "Change the date range to check other dates.",
+    "load_failed": "Could not load the TODO transactions.",
+    "load_failed_hint": "The search took too long. Add filters, such as a date range, to narrow it down.",
+    "retry": "Retry",
     "review_done": "Review the {count} done",
     "back_to_dashboard": "Back to dashboard",
     "tagged_todo": "{count} tagged #todo",
