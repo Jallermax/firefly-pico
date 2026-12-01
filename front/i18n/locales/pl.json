@@ -538,6 +538,8 @@
       "demo_start": "Wypróbuj z przykładowymi danymi",
       "demo_exit": "Wyjdź z trybu demo",
       "demo_info": "Poznaj aplikację z przykładowymi danymi zapisanymi tylko na tym urządzeniu, bez serwera. Wyjście usuwa przykładowe dane i resetuje aplikację.",
+      "disconnect": "Rozłącz",
+      "disconnect_confirm": "Usuwa token dostępu oraz wszystkie dane i ustawienia zapisane na tym urządzeniu, a następnie resetuje aplikację. Twoje dane w Firefly III pozostają bez zmian.",
       "no_token": "Brak tokenu dostępu. Dodaj go lub wypróbuj tryb demo w Konfiguracji."
     },
     "ui_entry": "Interfejs użytkownika",
@@ -545,7 +547,6 @@
       "theme": "Motyw",
       "title": "Ustawienia UI",
       "show_animations": "Pokaż animacje",
-      "is_profile_float_visible": "Pokaż pływający przycisk profilu na pulpicie",
       "reset_forms_after_creation": "Resetuj formularze po utworzeniu",
       "undo_delete": "Usuwaj od razu z opcją Cofnij (bez potwierdzenia)",
       "transaction_list": "Lista transakcji",
@@ -1010,7 +1011,10 @@
     "list_empty_subtitle": "Dodaj wpisy za pomocą przycisku w prawym górnym rogu.",
     "list_no_results": "Brak dopasowań",
     "list_no_results_subtitle": "Wyszukiwanie i filtry ukrywają wszystko.",
-    "clear_filters": "Wyczyść filtry"
+    "clear_filters": "Wyczyść filtry",
+    "page_not_found": "Nie znaleziono strony",
+    "page_not_found_subtitle": "Pod adresem {path} nic nie ma.",
+    "go_to_dashboard": "Przejdź do pulpitu"
   },
   "cancel": "Anuluj",
   "close": "Zamknij",
@@ -1182,6 +1186,9 @@
     "back_to_review": "Wróć do przeglądu",
     "all_caught_up": "Brak transakcji do sprawdzenia",
     "all_caught_up_hint": "Zmień zakres dat, aby sprawdzić inne dni.",
+    "load_failed": "Nie udało się wczytać transakcji TODO.",
+    "load_failed_hint": "Wyszukiwanie trwało zbyt długo. Dodaj filtry, np. zakres dat, aby je zawęzić.",
+    "retry": "Spróbuj ponownie",
     "review_done": "Przejrzyj {count} zrobione",
     "back_to_dashboard": "Wróć do pulpitu",
     "tagged_todo": "{count} z #todo",

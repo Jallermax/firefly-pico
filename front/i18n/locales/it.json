@@ -538,6 +538,8 @@
       "demo_start": "Prova con dati di esempio",
       "demo_exit": "Esci dalla modalità demo",
       "demo_info": "Esplora l'app con dati di esempio salvati solo su questo dispositivo, senza server. Uscendo, i dati di esempio vengono eliminati e l'app viene reimpostata.",
+      "disconnect": "Disconnetti",
+      "disconnect_confirm": "Rimuove il token di accesso e tutti i dati e le impostazioni salvati su questo dispositivo, poi reimposta l'app. I tuoi dati di Firefly III non vengono toccati.",
       "no_token": "Nessun token di accesso. Aggiungine uno o prova la modalità demo in Configurazione."
     },
     "ui_entry": "Interfaccia utente",
@@ -545,7 +547,6 @@
       "theme": "Tema",
       "title": "Impostazioni UI",
       "show_animations": "Mostra animazioni",
-      "is_profile_float_visible": "Mostra il pulsante flottante del profilo nella dashboard",
       "reset_forms_after_creation": "Reimposta i moduli dopo la creazione",
       "undo_delete": "Elimina subito con Annulla (senza conferma)",
       "transaction_list": "Elenco transazioni",
@@ -1010,7 +1011,10 @@
     "list_empty_subtitle": "Aggiungi alcune voci con il pulsante in alto a destra.",
     "list_no_results": "Nessun risultato",
     "list_no_results_subtitle": "La ricerca e i filtri nascondono tutto.",
-    "clear_filters": "Cancella filtri"
+    "clear_filters": "Cancella filtri",
+    "page_not_found": "Pagina non trovata",
+    "page_not_found_subtitle": "Non c’è niente in {path}.",
+    "go_to_dashboard": "Vai alla dashboard"
   },
   "cancel": "Annulla",
   "close": "Chiudi",
@@ -1182,6 +1186,9 @@
     "back_to_review": "Torna alla revisione",
     "all_caught_up": "Nessuna transazione da controllare",
     "all_caught_up_hint": "Cambia l’intervallo per controllare altre date.",
+    "load_failed": "Impossibile caricare le transazioni TODO.",
+    "load_failed_hint": "La ricerca ha richiesto troppo tempo. Aggiungi dei filtri, ad esempio un intervallo di date, per restringerla.",
+    "retry": "Riprova",
     "review_done": "Rivedi le {count} fatte",
     "back_to_dashboard": "Torna alla dashboard",
     "tagged_todo": "{count} con #todo",

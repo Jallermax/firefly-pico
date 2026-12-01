@@ -538,6 +538,8 @@
       "demo_start": "使用示例数据试用",
       "demo_exit": "退出演示模式",
       "demo_info": "使用仅保存在此设备上的示例数据体验应用，无需服务器。退出后将删除示例数据并重置应用。",
+      "disconnect": "断开连接",
+      "disconnect_confirm": "这将删除访问令牌以及此设备上保存的所有数据和设置，然后重置应用。您的 Firefly III 数据不受影响。",
       "no_token": "尚未设置访问令牌。请在设置中添加一个，或试用演示模式。"
     },
     "ui_entry": "用户界面",
@@ -545,7 +547,6 @@
       "theme": "主题",
       "title": "UI 设置",
       "show_animations": "显示动画",
-      "is_profile_float_visible": "在仪表板上显示个人资料悬浮按钮",
       "reset_forms_after_creation": "创建后重置表单",
       "undo_delete": "立即删除并可撤销（无需确认）",
       "transaction_list": "交易列表",
@@ -968,7 +969,10 @@
     "list_empty_subtitle": "使用右上角的按钮添加一些条目。",
     "list_no_results": "没有匹配的结果",
     "list_no_results_subtitle": "搜索和筛选条件隐藏了所有内容。",
-    "clear_filters": "清除筛选"
+    "clear_filters": "清除筛选",
+    "page_not_found": "页面未找到",
+    "page_not_found_subtitle": "{path} 处没有内容。",
+    "go_to_dashboard": "前往仪表板"
   },
   "cancel": "取消",
   "close": "关闭",
@@ -1182,6 +1186,9 @@
     "back_to_review": "返回审阅",
     "all_caught_up": "没有待审阅的交易",
     "all_caught_up_hint": "更改日期范围以检查其他日期。",
+    "load_failed": "无法加载 TODO 交易。",
+    "load_failed_hint": "搜索耗时过长。请添加筛选条件（例如日期范围）以缩小范围。",
+    "retry": "重试",
     "review_done": "查看已完成的 {count} 条",
     "back_to_dashboard": "返回仪表盘",
     "tagged_todo": "{count} 条带 #todo",
