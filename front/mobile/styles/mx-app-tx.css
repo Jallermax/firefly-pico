@@ -6,6 +6,33 @@
   display: none;
 }
 /* notes are rendered markdown */
+.mx-swipe > .mx-tx,
+.mx-tx .nt,
+.mx-tx-notes {
+  min-width: 0;
+  max-width: 100%;
+}
+.mx-tx .nt,
+.mx-tx .tray {
+  touch-action: pan-y pinch-zoom;
+}
+.mx-tx-notes.line-clamp-2 {
+  max-height: 2lh;
+}
+.mx-tx-notes pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.mx-tx-notes table {
+  width: 100%;
+  table-layout: fixed;
+}
+.mx-tx .tx-tag-full {
+  height: auto;
+  min-height: 22px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .mx-tx-notes p,
 .mx-tx-notes ul,
 .mx-tx-notes ol,

@@ -1,6 +1,6 @@
 <template>
   <div ref="swipeRef" class="mx-swipe" :class="{ 'no-del': !deletable }" @scroll.passive="onScroll">
-    <div class="mx-row" :class="rowClass" role="button" tabindex="0" v-on="tapGuard" @click="onEdit" @keydown.enter="onEdit">
+    <div class="mx-row" :class="rowClass" :role="hasEditButton ? 'group' : 'button'" :tabindex="hasEditButton ? undefined : 0" v-on="tapGuard" @click="onEdit" @keydown.enter.self="onEdit">
       <slot />
     </div>
     <button v-if="clonable" type="button" class="mx-swipe__del mx-swipe__clone" :aria-label="$t('clone')" @click.stop="onClone">
@@ -21,6 +21,7 @@ import { IconCopy, IconTrash } from '@tabler/icons-vue'
 // Like iOS, an open row closes on the next touch anywhere else, and a tap that only closes it opens nothing.
 defineProps({
   rowClass: { default: 'mid' },
+  hasEditButton: Boolean,
   deletable: { type: Boolean, default: true },
   clonable: { type: Boolean, default: false },
 })

@@ -1,10 +1,10 @@
 <template>
-  <app-list-item row-class="mx-tx" :clonable="clonable && !isSplitPayment" @on-edit="onEdit" @on-delete="onDelete" @on-clone="onClone">
-    <div class="hd">
+  <app-list-item row-class="mx-tx" has-edit-button :clonable="clonable && !isSplitPayment" @on-edit="onEdit" @on-delete="onDelete" @on-clone="onClone">
+    <button type="button" class="hd text-start">
       <transaction-list-item-hero-icon v-if="props.isDetailedMode" :value="props.value" />
       <transaction-type-dot v-else :transaction-type="firstTransaction?.type" class="mt-1.5" />
 
-      <div class="m">
+      <span class="m">
         <span class="flex items-start gap-1">
           <span class="mx-row__t wrap min-w-0 wrap-anywhere">{{ description }}</span>
           <app-icon v-if="hasAttachments" :icon="TablerIconConstants.attachment" :size="16" :stroke="2" class="mt-0.5 flex-none text-[var(--tr)]" />
@@ -13,15 +13,15 @@
           <app-icon :icon="Account.getIcon(displayedAccounts[0]) ?? TablerIconConstants.account" :size="13" :stroke="2" />
           <span>{{ accountFlow }}</span>
         </span>
-      </div>
+      </span>
 
       <span class="r">
         <span class="mx-amt mx-money" :class="amountClass">{{ transactionAmount }} {{ transactionCurrency }}</span>
         <span class="mx-date">{{ dateOrTimeAgo }}</span>
       </span>
-    </div>
+    </button>
 
-    <div v-if="props.isDetailedMode && hasChips" class="tray">
+    <div v-if="props.isDetailedMode && hasChips" class="tray" @click.stop>
       <div class="mx-chips">
         <transaction-split-badge v-if="isSplitPayment" />
 
@@ -33,11 +33,19 @@
         </template>
 
         <template v-if="isTagsVisible">
-          <span v-for="tag in visibleTags" :key="tag.id" class="mx-chip" :class="{ todo: get(tag, 'attributes.is_todo') }" :style="getOrder(transactionListField.tags)">
+          <span
+            v-for="tag in tagsExpanded ? orderedTags : previewTags"
+            :key="tag.id"
+            class="mx-chip tx-tag-full"
+            :class="{ todo: get(tag, 'attributes.is_todo') }"
+            :style="getOrder(transactionListField.tags)"
+          >
             <app-icon :icon="Tag.getIcon(tag) ?? TablerIconConstants.tag" :size="12" :stroke="2" />
-            <span>{{ Tag.getDisplayNameEllipsized(tag, 20) }}</span>
+            <span>{{ Tag.getDisplayName(tag) }}</span>
           </span>
-          <span v-if="tags.length > visibleTags.length" class="mx-chip more" :style="getOrder(transactionListField.tags)">+{{ tags.length - visibleTags.length }}</span>
+          <button v-if="hiddenTagCount" type="button" class="mx-chip more" :aria-expanded="tagsExpanded" :style="getOrder(transactionListField.tags)" @click.stop="tagsExpanded = !tagsExpanded">
+            {{ tagsExpanded ? $t('todo_page.less') : '+' + hiddenTagCount }}
+          </button>
         </template>
 
         <span v-if="isBudgetVisible" class="mx-chip" :style="getOrder(transactionListField.budget)">
@@ -47,15 +55,19 @@
       </div>
     </div>
 
-    <span v-if="props.isDetailedMode && notes && isFieldVisible(transactionListField.notes)" class="nt">
+    <span v-if="props.isDetailedMode && notes && isFieldVisible(transactionListField.notes)" class="nt" @click.stop>
       <app-icon :icon="IconBlockquote" :size="13" :stroke="2" />
-      <span class="mx-tx-notes line-clamp-2 wrap-anywhere" v-html="notes" />
+      <span ref="notePreview" class="mx-tx-notes wrap-anywhere" :class="{ 'line-clamp-2': !noteExpanded }" v-html="notes" />
     </span>
+    <button v-if="notePreview && (noteClipped || noteExpanded)" type="button" class="mx-btn xs ghost self-start" :aria-expanded="noteExpanded" @click.stop="noteExpanded = !noteExpanded">
+      {{ $t(noteExpanded ? 'todo_page.less' : 'todo_page.more') }}
+    </button>
   </app-list-item>
 </template>
 
 <script setup>
-import { get } from 'lodash-es'
+import { get, sortBy } from 'lodash-es'
+import { useResizeObserver } from '@vueuse/core'
 import { IconBlockquote } from '@tabler/icons-vue'
 import Account from '~/core/models/Account.js'
 import Budget from '~/core/models/Budget.js'
@@ -91,12 +103,31 @@ const {
   notes,
   tags,
   budget,
-  visibleTags,
   transactionAmount,
   transactionCurrency,
   dateOrTimeAgo,
   getStyleForField,
 } = useTransactionListItem(props)
+
+const tagsExpanded = ref(false)
+const noteExpanded = ref(false)
+const notePreview = useTemplateRef('notePreview')
+const noteClipped = ref(false)
+function measureNote() {
+  const el = notePreview.value
+  if (!noteExpanded.value) noteClipped.value = !!el && el.scrollHeight > el.clientHeight + 1
+}
+useResizeObserver(notePreview, measureNote)
+watch([notes, noteExpanded], measureNote, { flush: 'post' })
+
+// Keep the review marker visible and leave processor bookkeeping in the expanded list.
+function tagPriority(tag) {
+  if (get(tag, 'attributes.is_todo')) return 0
+  return Tag.getDisplayName(tag).toLowerCase().startsWith('smart-processor/') ? 2 : 1
+}
+const orderedTags = computed(() => sortBy(tags.value, tagPriority))
+const previewTags = computed(() => orderedTags.value.filter((tag) => tagPriority(tag) < 2).slice(0, 4))
+const hiddenTagCount = computed(() => tags.value.length - previewTags.value.length)
 
 // The list settings (profileStore.transactionListFieldsConfig) decide which fields show and the order of the chips
 const isFieldVisible = (field) => getStyleForField(field).display !== 'none'
