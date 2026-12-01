@@ -1186,7 +1186,6 @@
     "back_to_review": "Voltar à revisão",
     "all_caught_up": "Nenhuma transação para revisar",
     "all_caught_up_hint": "Altere o período para revisar outras datas.",
-    "load_failed": "Não foi possível carregar as transações TODO.",
     "load_failed_hint": "A busca demorou demais. Adicione filtros, como um período de datas, para restringi-la.",
     "retry": "Tentar novamente",
     "review_done": "Revisar as {count} concluídas",

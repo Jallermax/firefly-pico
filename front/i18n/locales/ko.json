@@ -1186,7 +1186,6 @@
     "back_to_review": "검토로 돌아가기",
     "all_caught_up": "검토할 거래 없음",
     "all_caught_up_hint": "다른 날짜를 확인하려면 기간을 변경하세요.",
-    "load_failed": "TODO 거래를 불러오지 못했습니다.",
     "load_failed_hint": "검색 시간이 너무 오래 걸렸습니다. 날짜 범위 등 필터를 추가해 범위를 좁혀 보세요.",
     "retry": "다시 시도",
     "review_done": "완료된 {count}개 보기",

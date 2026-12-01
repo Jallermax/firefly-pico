@@ -1186,7 +1186,6 @@
     "back_to_review": "Zurück zur Prüfung",
     "all_caught_up": "Keine Buchungen zu prüfen",
     "all_caught_up_hint": "Wähle einen anderen Zeitraum, um weitere Buchungen zu prüfen.",
-    "load_failed": "Die TODO-Buchungen konnten nicht geladen werden.",
     "load_failed_hint": "Die Suche hat zu lange gedauert. Füge Filter hinzu, z. B. einen Zeitraum, um sie einzugrenzen.",
     "retry": "Erneut versuchen",
     "review_done": "Die {count} erledigten ansehen",

@@ -1186,7 +1186,6 @@
     "back_to_review": "Înapoi la verificare",
     "all_caught_up": "Nicio tranzacție de verificat",
     "all_caught_up_hint": "Schimbă intervalul pentru a verifica alte date.",
-    "load_failed": "Tranzacțiile TODO nu au putut fi încărcate.",
     "load_failed_hint": "Căutarea a durat prea mult. Adaugă filtre, de exemplu un interval de date, pentru a o restrânge.",
     "retry": "Reîncearcă",
     "review_done": "Revezi cele {count} rezolvate",
